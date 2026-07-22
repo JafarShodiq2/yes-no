@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sayang aku atau engga? 💕</title>
+  
+  <!-- Font Aesthetic (Fredoka) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Canvas Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Fredoka', sans-serif;
+      user-select: none;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 100%);
+      overflow: hidden;
+    }
+
+    /* Container Kartu Kuis Aesthetic */
+    .card-container {
+      background: #ffffff;
+      padding: 35px 25px;
+      border-radius: 30px;
+      box-shadow: 0 15px 35px rgba(255, 182, 193, 0.45);
+      max-width: 360px;
+      width: 90%;
+      text-align: center;
+      position: relative;
+      border: 4px solid #fff0f3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 10;
+    }
+
+    h1 {
+      color: #880e4f;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .sub-title {
+      color: #ad1457;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      min-height: 22px;
+      transition: all 0.3s ease;
+    }
+
+    /* Stiker Kucing Animasi */
+    .sticker-container {
+      width: 170px;
+      height: 170px;
+      margin: 5px 0 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .sticker-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 5px 10px rgba(0,0,0,0.05));
+    }
+
+    /* Pembungkus Tombol Rapi */
+    .btn-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      width: 100%;
+      position: relative;
+      min-height: 60px;
+    }
+
+    .btn {
+      padding: 12px 32px;
+      font-size: 18px;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* Tombol YES Gradient Pink */
+    #btn-yes {
+      background: linear-gradient(135deg, #ff6b8b, #ff4081);
+      color: white;
+      box-shadow: 0 6px 15px rgba(255, 64, 129, 0.35);
+      z-index: 2;
+    }
+
+    #btn-yes:hover {
+      transform: scale(1.08);
+    }
+
+    /* Tombol NO Gray Pastel */
+    #btn-no {
+      background: #e2e8f0;
+      color: #64748b;
+      position: relative;
+      z-index: 20;
+      transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* Halaman Akhir (Pesan Terimakasih) */
+    .message-container {
+      display: none;
+      animation: zoomIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .message-title {
+      color: #d81b60;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-top: 15px;
+      text-transform: uppercase;
+    }
+
+    @keyframes zoomIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card-container">
+    
+    <!-- TAMPILAN KUIS UTAMA -->
+    <div id="quiz-section">
+      <h1 id="question-text">sayang aku atau engga?</h1>
+      <p class="sub-title" id="sub-text"></p>
+
+      <div class="sticker-container">
+        <img id="cat-img" src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExaXp2NW9nYmVucHNvM2FpNG1pYjYzaWRvOXgxcm1ycjMzZG5lZHVmYiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3o7TKo6fiRVhQlgoPS/giphy.gif" alt="Cute Cat">
+      </div>
+
+      <div class="btn-wrapper">
+        <button class="btn" id="btn-yes">YES ❤️</button>
+        <button class="btn" id="btn-no">NO</button>
+      </div>
+    </div>
+
+    <!-- TAMPILAN PESAN AKHIR -->
+    <div class="message-container" id="message-section">
+      <div class="sticker-container" style="width: 190px; height: 190px;">
+        <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="Happy Cat">
+      </div>
+      <div class="message-title">
+        MAKASIH YA SAYANG<br>UDAH SAYANG AKU! ❤️💕
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const btnNo = document.getElementById('btn-no');
+    const btnYes = document.getElementById('btn-yes');
+    const quizSection = document.getElementById('quiz-section');
+    const messageSection = document.getElementById('message-section');
+    const subText = document.getElementById('sub-text');
+
+    let noClickCount = 0;
+
+    // Fungsi pergerakan tombol NO saat dihover/disentuh
+    function moveButton() {
+      noClickCount++;
+      
+      // Teks peringatan diperbarui sesuai permintaan
+      subText.innerText = "ngapain mau pencet NO!😡";
+
+      btnNo.style.position = 'fixed';
+      
+      const padding = 30;
+      const btnWidth = btnNo.offsetWidth;
+      const btnHeight = btnNo.offsetHeight;
+
+      // Menghitung koordinat aman di dalam jendela browser
+      const maxX = window.innerWidth - btnWidth - padding;
+      const maxY = window.innerHeight - btnHeight - padding;
+
+      const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+      const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+      btnNo.style.left = `${randomX}px`;
+      btnNo.style.top = `${randomY}px`;
+    }
+
+    // Pemicu tombol NO kabur
+    btnNo.addEventListener('mouseover', moveButton);
+    btnNo.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      moveButton();
+    });
+
+    // Ketika tombol YES diklik
+    btnYes.addEventListener('click', () => {
+      // Sembunyikan bagian kuis & tombol NO
+      quizSection.style.display = 'none';
+      btnNo.style.display = 'none';
+      
+      // Tampilkan pesan ucapan terimakasih
+      messageSection.style.display = 'block';
+
+      // Shape emoji confetti
+      const heartShapePink = confetti.shapeFromText({ text: '💕', scalar: 2 });
+      const heartShapeRed = confetti.shapeFromText({ text: '❤️', scalar: 2 });
+
+      // Efek Confetti Love Jatuh Terus-Menerus Tanpa Henti (Infinite)
+      setInterval(function() {
+        confetti({
+          particleCount: 3,
+          spread: 80,
+          startVelocity: 15,
+          gravity: 0.6,
+          origin: { x: Math.random(), y: -0.1 }, // Selalu muncul meluncur dari atas batas layar
+          shapes: [heartShapePink, heartShapeRed],
+          scalar: 2
+        });
+      }, 100);
+    });
+  </script>
+
+</body>
+</html>
